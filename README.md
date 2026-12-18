@@ -11,7 +11,6 @@
     <a href="https://discord.gg/pes25cnWKy"><img alt="Discord" src="https://tr7zw.github.io/uikit/social_buttons_icon/Discord-Button-64.png"></a>
   </p>
   <p>
-    <a href="https://bstats.org/plugin/bukkit/mProtect/33359"><img alt="bStats" src="https://img.shields.io/badge/bStats-33359-2F9BE6?style=for-the-badge"></a>
     <a href="https://github.com/miklires/mProtect/releases"><img alt="Release" src="https://img.shields.io/github/v/release/miklires/mProtect?style=for-the-badge"></a>
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-5382A1?style=for-the-badge">
   </p>
@@ -121,11 +120,9 @@ The alias `/mpr` is also available.
 
 Entity spawn limits intentionally have no bypass permission because many spawn events do not have a reliable player initiator.
 
-## Telemetry and updates
+## Privacy
 
-mProtect uses [bStats](https://bstats.org/plugin/bukkit/mProtect/33359) to collect anonymous usage statistics when `metrics.enabled` is `true`. Server owners can opt out in the global bStats configuration. The collected data and privacy details are documented in the [bStats server owner guide](https://bstats.org/docs/server-owners).
-
-The update checker only requests public release metadata from Modrinth when `updates.enabled` is `true` and a project ID is configured. It never downloads or installs updates.
+The plugin does not send usage telemetry to external services. The optional update check reads public Modrinth release metadata. It does not send server statistics or install updates. To turn it off, set `updates.enabled: false`.
 
 ## Building
 

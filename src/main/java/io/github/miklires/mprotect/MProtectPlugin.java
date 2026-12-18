@@ -21,7 +21,6 @@ import io.github.miklires.mprotect.storage.ViolationStore;
 import io.github.miklires.mprotect.update.UpdateChecker;
 import io.github.miklires.mprotect.util.PluginScheduler;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import org.bstats.bukkit.Metrics;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -48,10 +47,6 @@ public final class MProtectPlugin extends JavaPlugin {
                 event -> event.registrar().register("mprotect", List.of("mpr"), new ProtectCommand(this)));
         store.start().whenComplete((ignored, exception) -> scheduler.global(() -> finishEnable(exception)));
 
-        if (config.bool("metrics.enabled", true)) {
-            int id = config.integer("metrics.bstats-id", 33359);
-            if (id > 0) new Metrics(this, id);
-        }
         new UpdateChecker(this).start();
         getLogger().info("mProtect " + getPluginMeta().getVersion() + " is starting");
     }

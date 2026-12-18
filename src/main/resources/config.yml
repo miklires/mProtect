@@ -3,10 +3,6 @@ config-version: 3
 language:
   default: en_US
 
-metrics:
-  enabled: true
-  bstats-id: 33359
-
 updates:
   enabled: true
   modrinth-project-id: "mprotect"
